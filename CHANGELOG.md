@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.1.0](https://github.com/veesix-networks/osvbng/compare/v1.0.0...v1.1.0) (2026-12-10)
+
+
+### Added
+
+* **cli:** show timestamps as UTC times and say that set merges ([#538](https://github.com/veesix-networks/osvbng/issues/538)) ([78872e9](https://github.com/veesix-networks/osvbng/commit/78872e9fb3f2092fcbfa69f0c5e508b4cc375673))
+* **cp:** frames toward a user plane wait in a queue of 4096 and the ones shed are counted, with a vxlan wave in the scale suite ([#578](https://github.com/veesix-networks/osvbng/issues/578)) ([91438a5](https://github.com/veesix-networks/osvbng/commit/91438a500f17bc9f1f54b14b5fcd08010cbcad24))
+* debian 13 packages, a signed release bundle and osvbng update with a dry run, a health check and its own rollback ([#552](https://github.com/veesix-networks/osvbng/issues/552)) ([47b1b78](https://github.com/veesix-networks/osvbng/commit/47b1b788d46ec31bc6adc4191d948f8b9ab9d91d))
+* **image:** the vm image logs in as osvbng on the console, with a password that must be changed ([#563](https://github.com/veesix-networks/osvbng/issues/563)) ([ebfcef3](https://github.com/veesix-networks/osvbng/commit/ebfcef3dab510b3ebe533d51819a9c201950e484))
+* **install:** a packages-only run and the release's vm image built with it ([#559](https://github.com/veesix-networks/osvbng/issues/559)) ([a48f019](https://github.com/veesix-networks/osvbng/commit/a48f0191e34e73b9c02ccfe5095eb6e935824373))
+* **install:** an intel port runs under dpdk on a host install, bound to vfio-pci by the user plane's unit ([#560](https://github.com/veesix-networks/osvbng/issues/560)) ([39ae5c0](https://github.com/veesix-networks/osvbng/commit/39ae5c03dcd412ad61af5cd14d53dcea026773ad))
+* **l2tp:** a burst of tunnelled calls no longer stalls every tunnel, and the data format is 2 with a way back ([#576](https://github.com/veesix-networks/osvbng/issues/576)) ([0bc660b](https://github.com/veesix-networks/osvbng/commit/0bc660bb779c04f7e132e182ff9ff1bb1e428c83))
+* osvbng install, a release installed on a debian host in five bounded, logged and resumable steps ([#554](https://github.com/veesix-networks/osvbng/issues/554)) ([b6ae567](https://github.com/veesix-networks/osvbng/commit/b6ae567e86746f0165cf2f088b70e334950c8fbb))
+* under overload the punt path drops what starts a session before what continues or ends one, and counts each ([#561](https://github.com/veesix-networks/osvbng/issues/561)) ([d942641](https://github.com/veesix-networks/osvbng/commit/d9426414a84ade3c6e2d3ac6761be134fb1d024f))
+* **up:** a batch's sessions are applied together, and the dhcp and pppoe discovery policers default to 20000 ([#570](https://github.com/veesix-networks/osvbng/issues/570)) ([f780b2a](https://github.com/veesix-networks/osvbng/commit/f780b2abfc1571850207355b5fc586fee5bae2d1))
+* **up:** the agent runs on the cpus its dataplane leaves spare ([#575](https://github.com/veesix-networks/osvbng/issues/575)) ([92a140d](https://github.com/veesix-networks/osvbng/commit/92a140d668158cd0fb49ce8b831fa2da76649e9c))
+
+
+### Fixed
+
+* **cp:** a control plane stopped as it starts no longer exits 1 from a grpc server that never served ([#556](https://github.com/veesix-networks/osvbng/issues/556)) ([a6bf1cf](https://github.com/veesix-networks/osvbng/commit/a6bf1cff0958cfe07344980b70ae55bb1d12dbe6))
+* **gnmi:** report each module's own organization in capabilities ([#536](https://github.com/veesix-networks/osvbng/issues/536)) ([b118f9f](https://github.com/veesix-networks/osvbng/commit/b118f9f49ac6282792a28ebaf58cc977183ea5e2))
+* **install:** an install waiting at a question ends on ctrl-c ([#555](https://github.com/veesix-networks/osvbng/issues/555)) ([7fc1ee1](https://github.com/veesix-networks/osvbng/commit/7fc1ee137e3d8cd74cd5ff6b00557f5ac9dbb8d0))
+* **nat:** a nat subscriber's dhcp is not handed between workers, where a full queue dropped releases ([#574](https://github.com/veesix-networks/osvbng/issues/574)) ([2c5d148](https://github.com/veesix-networks/osvbng/commit/2c5d14874968b5bde1ddf64e6be4a94cd139b2ee))
+* **nat:** a wave of 50000 nat subscribers holds, and a session is never applied beside its own mapping ([#573](https://github.com/veesix-networks/osvbng/issues/573)) ([6bb8da7](https://github.com/veesix-networks/osvbng/commit/6bb8da76f0596ed335aab0d2945584c4cfeda890))
+* **netconf:** carry an action's refusal without the grpc status text ([#539](https://github.com/veesix-networks/osvbng/issues/539)) ([3e6807b](https://github.com/veesix-networks/osvbng/commit/3e6807b76f71f6a37c9c592de71a3b642ba9cd6b))
+* **test:** a deploy wipes the control plane's data again ([#571](https://github.com/veesix-networks/osvbng/issues/571)) ([d0701e4](https://github.com/veesix-networks/osvbng/commit/d0701e4751adae78da050f40cbd69b6e95817bc8))
+* **up:** a kernel interface port is promiscuous, so a real nic passes the group's mac and the subscribers' tags ([#557](https://github.com/veesix-networks/osvbng/issues/557)) ([0ba25f7](https://github.com/veesix-networks/osvbng/commit/0ba25f7720a2a7e8648acc5e0f7de867599a3ed0))
+* **up:** a kernel listing interrupted by a change is read again ([#565](https://github.com/veesix-networks/osvbng/issues/565)) ([fb127e2](https://github.com/veesix-networks/osvbng/commit/fb127e24f66ce35337423b496d7c0bcff277dd13))
+* **up:** the vpp pin returns to the punt classes, with a class's share of the burst in whole packets ([#566](https://github.com/veesix-networks/osvbng/issues/566)) ([8e3d300](https://github.com/veesix-networks/osvbng/commit/8e3d300dd749215cfba5de75d63baa82f92d20a5))
+* **yang:** drop personal attributions from the shipped module descriptions ([#542](https://github.com/veesix-networks/osvbng/issues/542)) ([6bd808f](https://github.com/veesix-networks/osvbng/commit/6bd808f35d0a4052d45072ff1af2392b5ce80022))
+
+
+### Performance
+
+* **cp:** the journal's pebble sized for its write load, the pipeline's view read without its lock and the timers' walks a chunk at a time ([#545](https://github.com/veesix-networks/osvbng/issues/545)) ([b48f7b7](https://github.com/veesix-networks/osvbng/commit/b48f7b7ff4272c89d9c6214590c943d5b1fbeecd))
+* **up:** a counter read names its sessions and costs one dataplane call, never a dump of every session ([#553](https://github.com/veesix-networks/osvbng/issues/553)) ([7a63b26](https://github.com/veesix-networks/osvbng/commit/7a63b26be70ba3beccd8439963f445c1f360db3b))
+
 ## [1.0.0](https://github.com/veesix-networks/osvbng/releases/tag/v1.0.0) (2026-12-08)
 
 osvbng 1.0.0 is a new code base that follows TR-459: the control plane and the VPP user planes are separate programs, on one box, a pair of boxes, or a central control plane with user planes at the sites. It covers everything v0 did. v0 and its documentation stay on the `v0` branch and at [docs.osvbng.v6n.io/v0](https://docs.osvbng.v6n.io/v0/). What it holds is in the [release notes](https://docs.osvbng.v6n.io/changelog/); one box with a ConnectX-5 port held 100,000 dual-stack subscribers, 50,000 IPoE and 50,000 PPPoE together.
@@ -22,5 +60,3 @@ Changed since the code base was published:
 ### Performance
 
 * **ipam:** a pool's cursor is circular, so a second pass over a pool is not a rescan per subscriber ([#531](https://github.com/veesix-networks/osvbng/issues/531)) ([83cf642](https://github.com/veesix-networks/osvbng/commit/83cf64210ece286a91169eef6312814db5d6ea70))
-
-
